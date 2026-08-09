@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>山湖三日野遊地圖</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+
+:root{
+  --cream:#FFF6E9;
+  --ink:#3A2E27;
+  --ink-soft:#6B5A4E;
+
+  --d1:#C1793F;
+  --d1-bg:#FBEEDD;
+  --d1-deep:#8F5526;
+
+  --d2:#2E86AB;
+  --d2-bg:#E5F3FA;
+  --d2-deep:#1B5E7A;
+
+  --d3:#5B8C3E;
+  --d3-bg:#EFF7E4;
+  --d3-deep:#3E6A29;
+
+  --sun:#F4B942;
+  --menu-bg:#FFF3D9;
+  --menu-deep:#8A5E00;
+  --card:#FFFFFF;
+  --shadow: 0 6px 16px rgba(90,60,30,0.10);
+}
+
+*{box-sizing:border-box; margin:0; padding:0;}
+
+body{
+  background:var(--cream);
+  font-family:'Noto Sans TC', sans-serif;
+  color:var(--ink);
+  display:flex;
+  justify-content:center;
+  padding:16px 8px 32px;
+}
+
+.poster{
+  width:100%;
+  max-width:860px;
+  background:var(--cream);
+  border-radius:22px;
+  overflow:hidden;
+  box-shadow:0 14px 36px rgba(90,60,30,0.12);
+}
+
+/* ---------- HERO (mobile-first base) ---------- */
+.hero{
+  position:relative;
+  background:linear-gradient(180deg,#FFF6E9 0%, #FDEFD8 45%, #E9F4EC 100%);
+}
+.hero svg{ display:block; width:100%; height:auto; }
+.hero-text{
+  position:absolute; inset:0;
+  display:flex; flex-direction:column; align-items:center; justify-content:flex-start;
+  text-align:center; padding-top:20px;
+}
+.hero-eyebrow{
+  font-family:'Baloo 2', sans-serif;
+  font-weight:700;
+  letter-spacing:2px;
+  font-size:10.5px;
+  color:var(--d1-deep);
+  background:rgba(255,255,255,0.75);
+  padding:3px 11px;
+  border-radius:999px;
+  margin-bottom:7px;
+}
+.hero-title{
+  font-family:'Noto Sans TC', sans-serif;
+  font-weight:900;
+  font-size:clamp(22px,7vw,32px);
+  color:var(--ink);
+  line-height:1.24;
+  text-shadow:0 2px 0 rgba(255,255,255,0.6);
+}
+.hero-title span{ color:var(--d2-deep); }
+.hero-sub{
+  margin-top:6px;
+  font-family:'Baloo 2', sans-serif;
+  font-weight:600;
+  font-size:11.5px;
+  color:var(--ink-soft);
+  background:rgba(255,255,255,0.85);
+  padding:4px 12px;
+  border-radius:999px;
+}
+.hero-links{
+  display:flex; gap:8px; justify-content:center; flex-wrap:wrap;
+  margin-top:11px;
+}
+.hero-btn{
+  font-family:'Baloo 2', sans-serif;
+  font-weight:700;
+  font-size:12px;
+  padding:7px 14px;
+  border-radius:999px;
+  text-decoration:none;
+  display:inline-flex; align-items:center; gap:5px;
+  box-shadow:0 3px 8px rgba(0,0,0,0.15);
+}
+.hero-btn.map{ background:var(--d2); color:#fff; }
+.hero-btn.menu{ background:var(--sun); color:#5A3D06; }
+
+/* ---------- DAY BAND (mobile-first base) ---------- */
+.day{ padding:26px 14px 22px; position:relative; }
+.day--1{ background:var(--d1-bg); }
+.day--2{ background:var(--d2-bg); }
+.day--3{ background:var(--d3-bg); }
+
+.day-head{
+  display:flex; align-items:baseline; gap:9px; flex-wrap:wrap;
+  margin-bottom:16px;
+  padding-bottom:10px;
+  border-bottom:2.5px dashed rgba(0,0,0,0.12);
+}
+.day-pill{
+  font-family:'Baloo 2', sans-serif;
+  font-weight:800;
+  font-size:12px;
+  color:#fff;
+  padding:4px 11px;
+  border-radius:999px;
+  letter-spacing:0.5px;
+}
+.day--1 .day-pill{ background:var(--d1); }
+.day--2 .day-pill{ background:var(--d2); }
+.day--3 .day-pill{ background:var(--d3); }
+
+.day-title{
+  font-family:'Noto Sans TC', sans-serif;
+  font-weight:900;
+  font-size:19px;
+}
+.day--1 .day-title{ color:var(--d1-deep); }
+.day--2 .day-title{ color:var(--d2-deep); }
+.day--3 .day-title{ color:var(--d3-deep); }
+
+.day-date{
+  font-family:'Baloo 2', sans-serif;
+  font-weight:600;
+  font-size:12px;
+  color:var(--ink-soft);
+  margin-left:auto;
+}
+
+/* ---------- TIMELINE (mobile-first base) ---------- */
+.timeline{ list-style:none; position:relative; }
+.timeline::before{
+  content:"";
+  position:absolute;
+  left:56px; top:6px; bottom:6px;
+  width:0;
+  border-left:3px dashed rgba(0,0,0,0.18);
+}
+.stop{
+  display:grid;
+  grid-template-columns:46px 26px 1fr;
+  column-gap:8px;
+  margin-bottom:12px;
+  position:relative;
+}
+.stop .time{
+  font-family:'Baloo 2', sans-serif;
+  font-weight:700;
+  font-size:10.5px;
+  line-height:1.3;
+  text-align:right;
+  padding-top:8px;
+  color:var(--ink-soft);
+}
+.stop .dot{
+  width:26px; height:26px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:13px;
+  color:#fff;
+  z-index:2;
+  box-shadow:0 3px 6px rgba(0,0,0,0.15);
+}
+.day--1 .dot{ background:var(--d1); }
+.day--2 .dot{ background:var(--d2); }
+.day--3 .dot{ background:var(--d3); }
+
+.card{
+  background:var(--card);
+  border-radius:14px;
+  padding:11px 13px;
+  box-shadow:var(--shadow);
+}
+.card.transit{
+  background:transparent;
+  box-shadow:none;
+  padding:7px 3px;
+  font-size:12px;
+  color:var(--ink-soft);
+  font-weight:500;
+}
+.card h3{
+  font-size:14.5px;
+  font-weight:700;
+  margin-bottom:4px;
+  color:var(--ink);
+  display:flex; align-items:center; flex-wrap:wrap; gap:5px;
+}
+.card p{
+  font-size:12px;
+  line-height:1.6;
+  color:var(--ink-soft);
+}
+.card .duration{
+  font-family:'Baloo 2', sans-serif;
+  font-size:10px;
+  font-weight:700;
+  color:var(--ink-soft);
+  background:rgba(0,0,0,0.05);
+  border-radius:999px;
+  padding:2px 8px;
+  white-space:nowrap;
+}
+.chips{ display:flex; flex-wrap:wrap; gap:5px; margin-top:7px; }
+.chip{
+  display:inline-flex; align-items:center; gap:4px;
+  font-size:11.5px;
+  border:1.5px solid rgba(0,0,0,0.12);
+  border-radius:999px;
+  padding:4px 10px;
+  color:var(--ink);
+  background:rgba(255,255,255,0.6);
+  text-decoration:none;
+}
+.chip b{ font-weight:700; }
+.chip .pin{ font-size:10px; }
+.day--1 .chip{ border-color:rgba(193,121,63,0.35); }
+.day--2 .chip{ border-color:rgba(46,134,171,0.35); }
+.day--3 .chip{ border-color:rgba(91,140,62,0.35); }
+
+.venue-btn{
+  display:inline-flex; align-items:center; gap:5px;
+  font-size:14.5px; font-weight:700; color:var(--ink);
+  background:rgba(0,0,0,0.045);
+  border-radius:10px;
+  padding:3px 9px 3px 5px;
+  text-decoration:none;
+}
+.venue-btn .pin{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:17px; height:17px; border-radius:50%;
+  color:#fff; font-size:9px;
+}
+.day--1 .venue-btn .pin{ background:var(--d1); }
+.day--2 .venue-btn .pin{ background:var(--d2); }
+.day--3 .venue-btn .pin{ background:var(--d3); }
+
+.inline-btn{
+  display:inline-flex; align-items:center; gap:3px;
+  font-weight:700;
+  color:var(--ink);
+  background:rgba(0,0,0,0.06);
+  border-radius:8px;
+  padding:1px 7px;
+  text-decoration:none;
+}
+
+.cook-badge{
+  display:inline-flex; align-items:center; gap:4px;
+  font-family:'Baloo 2', sans-serif;
+  font-size:10px; font-weight:700;
+  background:var(--sun);
+  color:#5A3D06;
+  padding:2px 9px;
+  border-radius:999px;
+  vertical-align:middle;
+}
+
+.wave{ display:block; width:100%; height:34px; margin-top:-1px; }
+
+/* ---------- MENU SECTION (mobile-first base) ---------- */
+.menu-section{ background:var(--menu-bg); padding:26px 14px 30px; }
+.menu-head{
+  display:flex; align-items:baseline; gap:9px; flex-wrap:wrap;
+  margin-bottom:16px; padding-bottom:10px;
+  border-bottom:2.5px dashed rgba(0,0,0,0.12);
+}
+.menu-pill{
+  font-family:'Baloo 2', sans-serif; font-weight:800; font-size:12px;
+  background:var(--sun); color:#5A3D06;
+  padding:4px 11px; border-radius:999px; letter-spacing:0.5px;
+}
+.menu-title{ font-weight:900; font-size:19px; color:var(--menu-deep); }
+
+.menu-sub{
+  font-size:14px; font-weight:800; margin:18px 0 9px;
+  color:var(--ink-soft); display:flex; align-items:center; gap:6px;
+}
+.menu-sub:first-of-type{ margin-top:0; }
+
+.menu-card{
+  background:#fff; border-radius:14px; padding:11px 13px;
+  margin-bottom:9px; box-shadow:var(--shadow);
+}
+.meal-tag{
+  display:inline-block; font-family:'Baloo 2', sans-serif; font-weight:700;
+  font-size:10.5px; background:rgba(0,0,0,0.06);
+  padding:3px 9px; border-radius:999px; margin-bottom:6px;
+}
+.menu-card .options{ font-size:13px; font-weight:700; line-height:1.6; margin-bottom:6px; }
+.menu-card .options .or{ font-size:10.5px; font-weight:500; color:var(--ink-soft); margin:0 3px; }
+.menu-card .tip{
+  font-size:11.5px; line-height:1.65; color:var(--ink-soft);
+  background:#FFF9EC; border-left:3px solid var(--sun);
+  padding:7px 10px; border-radius:6px;
+}
+
+details.menu-details{
+  background:#fff; border-radius:14px; margin-bottom:9px;
+  box-shadow:var(--shadow); overflow:hidden;
+}
+details.menu-details summary{
+  list-style:none; cursor:pointer; padding:12px 14px;
+  font-weight:800; font-size:13.5px;
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+}
+details.menu-details summary::-webkit-details-marker{ display:none; }
+details.menu-details summary::after{ content:"＋"; font-weight:700; color:var(--ink-soft); font-size:15px; flex-shrink:0; }
+details.menu-details[open] summary::after{ content:"－"; }
+.details-body{ padding:0 14px 13px; }
+.cat{ margin-bottom:9px; }
+.cat:last-child{ margin-bottom:0; }
+.cat-label{ display:block; font-weight:800; font-size:11.5px; color:var(--d1-deep); margin-bottom:2px; }
+.cat p{ font-size:11.5px; line-height:1.6; color:var(--ink-soft); }
+
+.menu-note{ font-size:11.5px; color:var(--ink-soft); line-height:1.7; margin-bottom:12px; }
+
+/* ---------- DESKTOP ENHANCEMENT ---------- */
+@media (min-width:600px){
+  body{ padding:28px 12px 60px; }
+  .poster{ border-radius:28px; }
+
+  .hero-text{ padding-top:30px; }
+  .hero-eyebrow{ font-size:12.5px; padding:4px 14px; margin-bottom:9px; }
+  .hero-title{ font-size:clamp(26px,5vw,40px); }
+  .hero-sub{ font-size:14px; padding:5px 16px; margin-top:7px; }
+  .hero-links{ gap:10px; margin-top:14px; }
+  .hero-btn{ font-size:13px; padding:8px 17px; }
+
+  .day{ padding:38px 26px 30px; }
+  .day-head{ gap:12px; margin-bottom:22px; padding-bottom:14px; }
+  .day-pill{ font-size:14px; padding:5px 14px; }
+  .day-title{ font-size:26px; }
+  .day-date{ font-size:14px; }
+
+  .timeline::before{ left:74px; }
+  .stop{ grid-template-columns:62px 30px 1fr; column-gap:12px; margin-bottom:16px; }
+  .stop .time{ font-size:12.5px; padding-top:10px; }
+  .stop .dot{ width:30px; height:30px; font-size:15px; }
+
+  .card{ padding:13px 16px; border-radius:16px; }
+  .card h3{ font-size:16px; gap:6px; }
+  .card p{ font-size:13.5px; }
+  .card .duration{ font-size:11.5px; padding:2px 9px; }
+  .chips{ gap:6px; margin-top:8px; }
+  .chip{ font-size:12.5px; padding:4px 11px; }
+  .venue-btn{ font-size:16px; padding:3px 10px 3px 6px; }
+  .venue-btn .pin{ width:19px; height:19px; font-size:10px; }
+  .cook-badge{ font-size:11.5px; padding:3px 10px; }
+
+  .wave{ height:44px; }
+
+  .menu-section{ padding:34px 26px 36px; }
+  .menu-head{ gap:12px; margin-bottom:20px; padding-bottom:14px; }
+  .menu-title{ font-size:24px; }
+  .menu-sub{ font-size:15px; margin:22px 0 10px; }
+  .menu-card{ padding:14px 17px; margin-bottom:11px; }
+  .menu-card .options{ font-size:15px; }
+  details.menu-details summary{ padding:14px 17px; font-size:15px; }
+  .details-body{ padding:0 17px 15px; }
+}
+</style>
+</head>
+<body>
+<div class="poster">
+
+  <!-- HERO -->
+  <div class="hero">
+    <svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="670" cy="58" r="34" fill="#F4B942"/>
+      <path d="M0 170 L120 90 L200 150 L300 70 L400 160 L520 95 L620 165 L800 100 L800 300 L0 300 Z" fill="#8FB877" opacity="0.55"/>
+      <path d="M0 210 L100 140 L220 200 L340 120 L460 205 L600 130 L720 195 L800 150 L800 300 L0 300 Z" fill="#5B8C3E" opacity="0.85"/>
+      <path d="M0 300 L0 232 Q200 205 400 232 T800 232 L800 300 Z" fill="#2E86AB" opacity="0.9"/>
+      <path d="M60 240 Q400 224 740 240" stroke="#E5F3FA" stroke-width="2" fill="none" opacity="0.6"/>
+      <path d="M40 254 Q400 238 760 254" stroke="#E5F3FA" stroke-width="2" fill="none" opacity="0.5"/>
+      <path d="M40 268 Q400 252 760 268" stroke="#E5F3FA" stroke-width="2" fill="none" opacity="0.4"/>
+      <path d="M-20 258 C 80 190, 140 235, 230 175 S 380 150, 460 205 S 620 150, 700 190 S 780 175, 830 210"
+            stroke="#C1793F" stroke-width="6" fill="none" stroke-dasharray="2 14" stroke-linecap="round" opacity="0.9"/>
+      <g transform="translate(150,120)"><polygon points="0,30 12,0 24,30" fill="#3E6A29"/><polygon points="6,20 12,4 18,20" fill="#5B8C3E"/></g>
+      <g transform="translate(560,150)"><polygon points="0,34 13,0 26,34" fill="#3E6A29"/><polygon points="7,22 13,5 19,22" fill="#5B8C3E"/></g>
+      <g transform="translate(700,60)" fill="none" stroke="#8F5526" stroke-width="2.5" stroke-linecap="round"><path d="M0 6 Q6 0 12 6 Q18 0 24 6"/></g>
+      <g transform="translate(90,45)" fill="none" stroke="#8F5526" stroke-width="2.5" stroke-linecap="round"><path d="M0 6 Q6 0 12 6 Q18 0 24 6"/></g>
+    </svg>
+    <div class="hero-text">
+      <div class="hero-eyebrow">3 DAYS · 2 NIGHTS</div>
+      <div class="hero-title">打包出發！<br>山林湖畔<span>三日野遊</span></div>
+      <div class="hero-sub">溫哥華 → Fort Langley → Hope → Manning Park　｜　8/12（三）– 8/14（五）</div>
+      <div class="hero-links">
+        <a class="hero-btn map" href="https://maps.app.goo.gl/31oxTks4iQPa4jtLA" target="_blank" rel="noopener">🗺️ 整趟路線地圖</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 1 -->
+  <div class="day day--1">
+    <div class="day-head">
+      <span class="day-pill">DAY 1</span>
+      <span class="day-title">拓荒尋寶日</span>
+      <span class="day-date">8/12 週三</span>
+    </div>
+    <ol class="timeline">
+      <li class="stop"><div class="time">09:30<br>10:20</div><div class="dot">🚗</div>
+        <div class="card transit">出發！溫哥華西區開往 Fort Langley，車程約 50 分鐘。</div></li>
+
+      <li class="stop"><div class="time">10:20<br>12:30</div><div class="dot">🏛️</div>
+        <div class="card">
+        <h3><a class="venue-btn" href="https://www.google.com/maps/search/?api=1&query=Fort+Langley+National+Historic+Site,+Fort+Langley,+BC" target="_blank" rel="noopener"><span class="pin">📍</span>Fort Langley 國家史蹟園區</a><span class="duration">2 小時</span><span class="duration">門票 $10</span></h3>
+        <p>卑詩省的起點，一秒穿回 19 世紀的皮草交易站。師傅在現場打鐵、做木工，小朋友能挖淘金砂、摸農場動物，放電效果直接拉滿。</p></div></li>
+
+      <li class="stop"><div class="time">12:30<br>14:00</div><div class="dot">🍽️</div>
+        <div class="card"><h3>午餐．Fort Langley</h3>
+        <div class="chips">
+          <a class="chip" href="https://www.google.com/maps/search/?api=1&query=Trading+Post+Eatery,+Fort+Langley,+BC" target="_blank" rel="noopener"><span class="pin">📍</span><b>Trading Post Eatery</b>　在地精釀配美式家常菜，熱鬧下飯</a>
+          <a class="chip" href="https://www.google.com/maps/search/?api=1&query=Saba+Bistro,+Fort+Langley,+BC" target="_blank" rel="noopener"><span class="pin">📍</span><b>Saba Bistro</b>　中東地中海風輕食早午餐，新鮮溫馨</a>
+        </div></div></li>
+
+      <li class="stop"><div class="time">14:00<br>15:15</div><div class="dot">🚗</div>
+        <div class="card transit">開車前往 Hope 鎮，車程約 1 小時 15 分。</div></li>
+
+      <li class="stop"><div class="time">15:15<br>16:00</div><div class="dot">☕</div>
+        <div class="card"><h3>中途放風．<a class="venue-btn" href="https://www.google.com/maps/search/?api=1&query=Blue+Moose+Coffee+House,+Hope,+BC" target="_blank" rel="noopener"><span class="pin">📍</span>Blue Moose Coffee House</a></h3>
+        <p>大人來杯評價很高的濃縮咖啡，小孩配個馬芬蛋糕墊墊胃。旁邊就有充電站，順便幫車也充個電。</p></div></li>
+
+      <li class="stop"><div class="time">16:00<br>16:30</div><div class="dot">🛒</div>
+        <div class="card transit">Save‑On‑Foods 補貨，把需要冷藏的食材買齊。</div></li>
+
+      <li class="stop"><div class="time">16:30<br>17:15</div><div class="dot">🚗</div>
+        <div class="card transit">開車前往 Manning Park Resort，車程約 45 分鐘。</div></li>
+
+      <li class="stop"><div class="time">17:15<br>之後</div><div class="dot">🏨</div>
+        <div class="card"><h3>入住 &amp; 晚餐 <span class="cook-badge">🍳 自己煮</span></h3>
+        <p>放行李、開伙，或走去度假村主餐廳 <a class="inline-btn" href="https://www.google.com/maps/search/?api=1&query=Pinewoods+Dining+Room,+Manning+Park+Resort,+BC" target="_blank" rel="noopener">Pinewoods Dining Room 📍</a>——山景排餐，也有小孩吃得慣的家庭菜單。</p></div></li>
+    </ol>
+  </div>
+
+  <svg class="wave" viewBox="0 0 800 44" preserveAspectRatio="none"><path d="M0 0 C150 40 300 0 450 22 C600 44 700 10 800 24 L800 44 L0 44 Z" fill="#E5F3FA"/></svg>
+
+  <!-- DAY 2 -->
+  <div class="day day--2">
+    <div class="day-head">
+      <span class="day-pill">DAY 2</span>
+      <span class="day-title">湖畔放電日</span>
+      <span class="day-date">8/13 週四</span>
+    </div>
+    <ol class="timeline">
+      <li class="stop"><div class="time">08:30<br>10:00</div><div class="dot">🍳</div>
+        <div class="card"><h3>早餐 <span class="cook-badge">🍳 自己煮</span></h3>
+        <p>自己開伙，吃飽再慢慢收拾出門。</p></div></li>
+
+      <li class="stop"><div class="time">10:00<br>10:30</div><div class="dot">🚗</div>
+        <div class="card transit">開往 Cascade Lookout，車程 20–30 分鐘，一路連續上坡。</div></li>
+
+      <li class="stop"><div class="time">10:30<br>11:30</div><div class="dot">🏔️</div>
+        <div class="card">
+        <h3><a class="venue-btn" href="https://www.google.com/maps/search/?api=1&query=Cascade+Lookout,+Manning+Park,+BC" target="_blank" rel="noopener"><span class="pin">📍</span>Cascade Lookout</a><span class="duration">1 小時</span></h3>
+        <p>整片喀斯開特山脈跟山谷一次收進眼底，下車走幾步就是大景，推車跟幼兒都很好走，運氣好還會遇到高山小動物。</p></div></li>
+
+      <li class="stop"><div class="time">11:30<br>12:00</div><div class="dot">🚗</div>
+        <div class="card transit">前往 Lightning Lake 湖畔，車程約 15 分鐘。</div></li>
+
+      <li class="stop"><div class="time">12:00<br>16:30</div><div class="dot">🛶</div>
+        <div class="card">
+        <h3><a class="venue-btn" href="https://www.google.com/maps/search/?api=1&query=Lightning+Lake,+Manning+Park,+BC" target="_blank" rel="noopener"><span class="pin">📍</span>Lightning Lake</a>午餐 + 放電時光<span class="duration">4.5 小時</span><span class="cook-badge">🍳 自己煮</span></h3>
+        <p>野餐桌鋪開，前一天備好的乾糧水果就是午餐；想偷懶也可以去 Country Store 買熱狗、三明治或冰淇淋。下午自由排列組合：</p>
+        <div class="chips">
+          <span class="chip">🛶 划獨木舟找水鳥</span>
+          <span class="chip">🌲 環湖步道，平緩好走</span>
+          <span class="chip">🦫 蹲點找土撥鼠</span>
+          <span class="chip">🏖️ Spruce Bay 沙灘玩沙戲水</span>
+        </div></div></li>
+
+      <li class="stop"><div class="time">17:00<br>之後</div><div class="dot">🍺</div>
+        <div class="card"><h3>晚餐 <span class="cook-badge">🍳 自己煮</span></h3>
+        <p>回木屋開伙，或去園區內的 <a class="inline-btn" href="https://www.google.com/maps/search/?api=1&query=Bear%27s+Den+Pub,+Manning+Park+Resort,+BC" target="_blank" rel="noopener">Bear's Den Pub 📍</a>——氣氛輕鬆，漢堡薯條份量大方，一家人分著吃剛好。</p></div></li>
+    </ol>
+  </div>
+
+  <svg class="wave" viewBox="0 0 800 44" preserveAspectRatio="none"><path d="M0 24 C150 44 300 4 450 20 C600 36 700 8 800 20 L800 44 L0 44 Z" fill="#EFF7E4"/></svg>
+
+  <!-- DAY 3 -->
+  <div class="day day--3">
+    <div class="day-head">
+      <span class="day-pill">DAY 3</span>
+      <span class="day-title">農場道別日</span>
+      <span class="day-date">8/14 週五</span>
+    </div>
+    <ol class="timeline">
+      <li class="stop"><div class="time">09:00<br>11:00</div><div class="dot">🧳</div>
+        <div class="card"><h3>早餐 &amp; 收行李 <span class="cook-badge">🍳 自己煮</span></h3>
+        <p>吃完早餐把行李收一收，11:00 退房下山。</p></div></li>
+
+      <li class="stop"><div class="time">11:00<br>11:45</div><div class="dot">🚗</div>
+        <div class="card transit">Manning Park Resort 開往 Hope 鎮，車程約 45 分鐘。</div></li>
+
+      <li class="stop"><div class="time">11:45<br>13:30</div><div class="dot">🍽️</div>
+        <div class="card"><h3>午餐．Hope 鎮</h3>
+        <div class="chips">
+          <a class="chip" href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x5483f5b36fbb5927:0xbf2a2156dc6b6b1e?entry=gemini&utm_source=gemini&utm_campaign=gem-default" target="_blank" rel="noopener"><span class="pin">📍</span><b>Home Restaurant</b>　份量紮實的老派家常菜，公路旅行最安心的選擇</a>
+          <a class="chip" href="https://www.google.com/maps/search/?api=1&query=Nomad+So.Cial+Eatery,+Hope,+BC" target="_blank" rel="noopener"><span class="pin">📍</span><b>Nomad So.Cial Eatery</b>　現代餐酒館，異國創意料理</a>
+          <a class="chip" href="https://www.google.com/maps/search/?api=1&query=Hope+Mountain+Cafe,+Hope,+BC" target="_blank" rel="noopener"><span class="pin">📍</span><b>Hope Mountain Cafe</b>　輕食甜點配咖啡，簡單填飽肚子</a>
+          <a class="chip" href="https://www.google.com/maps/search/?api=1&query=Mia+Pizza+%26+Pasta,+Hope,+BC" target="_blank" rel="noopener"><span class="pin">📍</span><b>Mia Pizza &amp; Pasta</b>　披薩義大利麵，小孩的最愛</a>
+        </div></div></li>
+
+      <li class="stop"><div class="time">13:30<br>14:10</div><div class="dot">🚗</div>
+        <div class="card transit">開往 Kilby Historic Site，車程約 40 分鐘。</div></li>
+
+      <li class="stop"><div class="time">14:10<br>16:00</div><div class="dot">🐐</div>
+        <div class="card">
+        <h3><a class="venue-btn" href="https://www.google.com/maps/search/?api=1&query=Kilby+Historic+Site,+Harrison+Mills,+BC" target="_blank" rel="noopener"><span class="pin">📍</span>Kilby Historic Site</a><span class="duration">1.5–2 小時</span><span class="duration">門票 $16</span></h3>
+        <p>1920 年代的鄉村雜貨店加復古郵局，濃濃的懷舊味。放養的小豬、山羊、雞鴨到處走，小朋友可以在草地上盡情奔跑。逛完到 <a class="inline-btn" href="https://www.google.com/maps/search/?api=1&query=Kilby+Cafe,+Harrison+Mills,+BC" target="_blank" rel="noopener">Kilby Cafe 📍</a> 吃手工蘋果派或黑莓派配熱茶，替旅程收尾。</p></div></li>
+
+      <li class="stop"><div class="time">16:00<br>17:30</div><div class="dot">🚗</div>
+        <div class="card transit">開回溫哥華，車程約 1 小時 30 分鐘。行李箱裝滿回憶，回家！</div></li>
+    </ol>
+  </div>
+
+  <!-- SELF-CATERING MENU -->
+  <div class="menu-section" id="menu">
+    <div class="menu-head">
+      <span class="menu-pill">MENU</span>
+      <span class="menu-title">自炊採買菜單</span>
+    </div>
+
+    <h3 class="menu-sub">📅 三天兩夜菜單總覽</h3>
+
+    <div class="menu-card">
+      <span class="meal-tag">Day 1 晚餐</span>
+      <div class="options">蔬菜豬肉片烏龍麵<span class="or">或是</span>原形食物清甜火鍋</div>
+      <p class="tip">💡 完善建議：既然選擇原形食物，湯底可使用簡單的昆布或日式柴魚高湯包。大量加入大白菜、玉米、鴻喜菇、豆腐與優質放牧豬肉片。大人可以另外準備一點沙茶醬或胡麻醬沾著吃，小孩直接吃吸收了蔬菜甜味的肉片與麵條即可。</p>
+    </div>
+
+    <div class="menu-card">
+      <span class="meal-tag">Day 2 早餐（三選一）</span>
+      <div class="options">蒸包子饅頭＋豆漿<span class="or">或者</span>香蕉草莓鬆餅＋鮮乳<span class="or">或者</span>麵包＋鮮乳</div>
+      <p class="tip">💡 完善建議：如果選鬆餅，強烈建議買「加水搖一搖就能煎」的瓶裝鬆餅粉，省去帶打蛋器與調麵糊的麻煩。</p>
+    </div>
+
+    <div class="menu-card">
+      <span class="meal-tag">Day 2 午餐</span>
+      <div class="options">簡易炒飯<span class="or">或是</span>肉醬義大利麵</div>
+      <p class="tip">💡 完善建議：中午通常會在 Lightning Lake 湖畔玩，這兩道都很適合早上在小木屋快速煮好，裝在保鮮盒裡帶去湖邊野餐。</p>
+    </div>
+
+    <div class="menu-card">
+      <span class="meal-tag">Day 2 晚餐</span>
+      <div class="options">戶外 BBQ<span class="or">或是</span>烤披薩＋生菜沙拉</div>
+      <p class="tip">💡 完善建議：如果選 BBQ，可挑選無過多調味的放牧雞腿肉排與原味香腸，搭配甜椒與玉米；若選披薩，可在超市買現成的冷藏手工披薩回小木屋烤，搭配洗好的綜合嫩葉沙拉。</p>
+    </div>
+
+    <div class="menu-card">
+      <span class="meal-tag">Day 3 早餐</span>
+      <div class="options">香蕉莓果優格 ＋ 杏仁醬或者果醬吐司 ＋ 鮮乳或者果汁</div>
+      <p class="tip">💡 完善建議：完全免開火的完美退房日早餐，清爽且飽足。</p>
+    </div>
+
+    <h3 class="menu-sub">🛒 採購清單</h3>
+
+    <details class="menu-details" open>
+      <summary>常溫食品｜建議於溫哥華事先備齊</summary>
+      <div class="details-body">
+        <div class="cat"><span class="cat-label">主食麵飯</span><p>常溫真空包烏龍麵或義大利麵條、微波熟白飯（炒飯用）、吐司/麵包。</p></div>
+        <div class="cat"><span class="cat-label">醬料與湯底</span><p>昆布高湯包、義大利麵醬（玻璃罐裝）、醬油、食用油、鹽。</p></div>
+        <div class="cat"><span class="cat-label">早餐抹醬</span><p>杏仁醬（Almond Butter）、草莓或藍莓果醬、楓糖漿（若吃鬆餅）。</p></div>
+        <div class="cat"><span class="cat-label">便利粉類</span><p>瓶裝搖搖鬆餅粉。</p></div>
+        <div class="cat"><span class="cat-label">常溫蔬菜</span><p>大白菜（火鍋/湯麵用）、牛番茄。</p></div>
+        <div class="cat"><span class="cat-label">🍎 水果清單</span><p>香蕉（早餐百搭）、蘋果、無籽葡萄（小孩最愛一口接一口）。皆可常溫攜帶，出發前洗淨擦乾即可。</p></div>
+        <div class="cat"><span class="cat-label">🍪 零食清單</span><p>兒童健康點心：米餅、無調味海苔、少糖無人工色素的燕麥棒（Oat bars）。大人解饞零嘴：堅果綜合包、洋芋片、濾掛式咖啡包或茶包。</p></div>
+      </div>
+    </details>
+
+    <details class="menu-details" open>
+      <summary>冷藏 / 冷凍｜建議於 Hope 鎮 Save-On-Foods 購買</summary>
+      <div class="details-body">
+        <div class="cat"><span class="cat-label">肉品類</span><p>冷凍火鍋豬肉片/牛肉片、BBQ 用的放牧禽肉/肉排、原味熱狗或香腸。</p></div>
+        <div class="cat"><span class="cat-label">乳製品與蛋</span><p>玻璃瓶裝有機鮮乳（草飼鮮乳尤佳，供小孩早晚飲用）、無糖優格、放牧雞蛋（Pasture-raised eggs）。</p></div>
+        <div class="cat"><span class="cat-label">豆製品</span><p>豆漿、板豆腐或嫩豆腐（火鍋用）。</p></div>
+        <div class="cat"><span class="cat-label">冷凍麵點</span><p>兒童愛吃的冷凍奶黃包、肉包或小饅頭。</p></div>
+        <div class="cat"><span class="cat-label">速食類（若選披薩）</span><p>冷藏或冷凍的即烤披薩。</p></div>
+        <div class="cat"><span class="cat-label">鮮冷蔬果</span><p>綜合生菜沙拉盒（免洗即食）、玉米筍、綜合菇類、草莓與藍莓（優格與鬆餅用）。</p></div>
+      </div>
+    </details>
+
+    <h3 class="menu-sub">🧳 裝備與廚具攜帶清單</h3>
+    <p class="menu-note">渡假村小木屋通常只提供最基本的平底鍋、湯鍋與餐具，針對這份專屬菜單與 10 人份量，強烈建議自行攜帶以下物品：</p>
+
+    <details class="menu-details" open>
+      <summary>烹飪與用餐硬體</summary>
+      <div class="details-body">
+        <div class="cat"><span class="cat-label">大口徑湯鍋</span><p>如果第一天吃火鍋，務必自備一個夠 10 人一起涮肉的大湯鍋。</p></div>
+        <div class="cat"><span class="cat-label">不鏽鋼蒸架</span><p>放在鍋子裡用來蒸包子、饅頭的必備神器。</p></div>
+        <div class="cat"><span class="cat-label">BBQ 裝備（若選 BBQ）</span><p>烤肉夾、鋁箔紙、打火機。</p></div>
+        <div class="cat"><span class="cat-label">兒童餐具</span><p>4 位小孩習慣使用的防摔碗盤、安全湯匙與叉子。</p></div>
+        <div class="cat"><span class="cat-label">食物保鮮盒（數個）</span><p>用來裝第二天中午的炒飯/義大利麵帶去湖邊，以及存放沒吃完的食材。</p></div>
+      </div>
+    </details>
+
+    <details class="menu-details" open>
+      <summary>清潔與衛生用品</summary>
+      <div class="details-body">
+        <div class="cat"><p>洗碗精、廚房紙巾（1–2 捲）、菜瓜布。</p></div>
+      </div>
+    </details>
+  </div>
+
+</div>
+</body>
+</html>
