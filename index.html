@@ -313,6 +313,16 @@ body{
 }
 .menu-card .options{ font-size:13px; font-weight:700; line-height:1.6; margin-bottom:6px; }
 .menu-card .options .or{ font-size:10.5px; font-weight:500; color:var(--ink-soft); margin:0 3px; }
+.opt-line{ display:flex; align-items:baseline; gap:6px; flex-wrap:wrap; }
+.opt-line + .opt-line{ margin-top:3px; }
+.opt-label{
+  font-family:'Baloo 2', sans-serif; font-weight:700; font-size:9.5px;
+  border-radius:6px; padding:1px 7px; flex-shrink:0;
+  background:var(--d1); color:#fff;
+}
+.opt-label.alt{ background:rgba(0,0,0,0.09); color:var(--ink-soft); }
+.opt-line.main{ font-size:14px; font-weight:700; color:var(--ink); }
+.opt-line.backup{ font-size:12px; font-weight:600; color:var(--ink-soft); }
 .menu-card .tip{
   font-size:11.5px; line-height:1.65; color:var(--ink-soft);
   background:#FFF9EC; border-left:3px solid var(--sun);
@@ -549,26 +559,35 @@ details.menu-details[open] summary::after{ content:"－"; }
 
     <div class="menu-card">
       <span class="meal-tag">Day 1 晚餐</span>
-      <div class="options">蔬菜豬肉片烏龍麵<span class="or">或是</span>原形食物清甜火鍋</div>
-      <p class="tip">💡 完善建議：既然選擇原形食物，湯底可使用簡單的昆布或日式柴魚高湯包。大量加入大白菜、玉米、鴻喜菇、豆腐與優質放牧豬肉片。大人可以另外準備一點沙茶醬或胡麻醬沾著吃，小孩直接吃吸收了蔬菜甜味的肉片與麵條即可。</p>
+      <div class="options">
+        <div class="opt-line main"><span class="opt-label">主餐</span>海底撈火鍋</div>
+        <div class="opt-line backup"><span class="opt-label alt">備案</span>蔬菜豬肉片麵</div>
+      </div>
+      <p class="tip">💡 完善建議：海底撈鍋底已經調味好，加入火鍋肉片跟當季蔬菜一起煮就是豐盛的一鍋；如果吃備案的麵，湯頭跟配料都可以直接沿用，煮法更簡單。</p>
     </div>
 
     <div class="menu-card">
-      <span class="meal-tag">Day 2 早餐（三選一）</span>
-      <div class="options">蒸包子饅頭＋豆漿<span class="or">或者</span>香蕉草莓鬆餅＋鮮乳<span class="or">或者</span>麵包＋鮮乳</div>
-      <p class="tip">💡 完善建議：如果選鬆餅，強烈建議買「加水搖一搖就能煎」的瓶裝鬆餅粉，省去帶打蛋器與調麵糊的麻煩。</p>
+      <span class="meal-tag">Day 2 早餐</span>
+      <div class="options">
+        <div class="opt-line main"><span class="opt-label">主餐</span>麵包＋鮮乳</div>
+        <div class="opt-line backup"><span class="opt-label alt">備案</span>蒸包子饅頭＋豆漿<span class="or">或者</span>水果鬆餅</div>
+      </div>
+      <p class="tip">💡 完善建議：如果改吃備案的水果鬆餅，強烈建議買「加水搖一搖就能煎」的瓶裝鬆餅粉，省去帶打蛋器與調麵糊的麻煩。</p>
     </div>
 
     <div class="menu-card">
       <span class="meal-tag">Day 2 午餐</span>
-      <div class="options">簡易炒飯<span class="or">或是</span>肉醬義大利麵</div>
+      <div class="options">
+        <div class="opt-line main"><span class="opt-label">主餐</span>咖喱飯</div>
+        <div class="opt-line backup"><span class="opt-label alt">備案</span>簡易炒飯</div>
+      </div>
       <p class="tip">💡 完善建議：中午通常會在 Lightning Lake 湖畔玩，這兩道都很適合早上在小木屋快速煮好，裝在保鮮盒裡帶去湖邊野餐。</p>
     </div>
 
     <div class="menu-card">
       <span class="meal-tag">Day 2 晚餐</span>
-      <div class="options">戶外 BBQ<span class="or">或是</span>烤披薩＋生菜沙拉</div>
-      <p class="tip">💡 完善建議：如果選 BBQ，可挑選無過多調味的放牧雞腿肉排與原味香腸，搭配甜椒與玉米；若選披薩，可在超市買現成的冷藏手工披薩回小木屋烤，搭配洗好的綜合嫩葉沙拉。</p>
+      <div class="options">烤披薩＋生菜沙拉</div>
+      <p class="tip">💡 完善建議：可在超市買現成的冷藏或冷凍手工披薩回小木屋烤，搭配洗好的綜合生菜沙拉，簡單又不失儀式感。</p>
     </div>
 
     <div class="menu-card">
@@ -582,25 +601,27 @@ details.menu-details[open] summary::after{ content:"－"; }
     <details class="menu-details" open>
       <summary>常溫食品｜建議於溫哥華事先備齊</summary>
       <div class="details-body">
-        <div class="cat"><span class="cat-label">主食麵飯</span><p>常溫真空包烏龍麵或義大利麵條、微波熟白飯（炒飯用）、吐司/麵包。</p></div>
-        <div class="cat"><span class="cat-label">醬料與湯底</span><p>昆布高湯包、義大利麵醬（玻璃罐裝）、醬油、食用油、鹽。</p></div>
+        <div class="cat"><span class="cat-label">主食麵飯</span><p>火鍋用王子麵、常溫麵條（備案蔬菜豬肉片麵用）、微波熟白飯（咖喱飯/炒飯用）、吐司/麵包。</p></div>
+        <div class="cat"><span class="cat-label">醬料與湯底</span><p>火鍋湯底包（海底撈鍋底或昆布/柴魚高湯包）、咖喱塊或咖喱調理包、醬油、食用油、鹽。</p></div>
         <div class="cat"><span class="cat-label">早餐抹醬</span><p>杏仁醬（Almond Butter）、草莓或藍莓果醬、楓糖漿（若吃鬆餅）。</p></div>
         <div class="cat"><span class="cat-label">便利粉類</span><p>瓶裝搖搖鬆餅粉。</p></div>
         <div class="cat"><span class="cat-label">常溫蔬菜</span><p>大白菜（火鍋/湯麵用）、牛番茄。</p></div>
         <div class="cat"><span class="cat-label">🍎 水果清單</span><p>香蕉（早餐百搭）、蘋果、無籽葡萄（小孩最愛一口接一口）。皆可常溫攜帶，出發前洗淨擦乾即可。</p></div>
-        <div class="cat"><span class="cat-label">🍪 零食清單</span><p>兒童健康點心：米餅、無調味海苔、少糖無人工色素的燕麥棒（Oat bars）。大人解饞零嘴：堅果綜合包、洋芋片、濾掛式咖啡包或茶包。</p></div>
+        <div class="cat"><span class="cat-label">🍪 零食清單</span><p>自行攜帶，例如堅果、洋芋片、濾掛式咖啡包或茶包。</p></div>
       </div>
     </details>
 
     <details class="menu-details" open>
-      <summary>冷藏 / 冷凍｜建議於 Hope 鎮 Save-On-Foods 購買</summary>
+      <summary>冷藏｜溫哥華購買、存放於 cooler</summary>
       <div class="details-body">
-        <div class="cat"><span class="cat-label">肉品類</span><p>冷凍火鍋豬肉片/牛肉片、BBQ 用的放牧禽肉/肉排、原味熱狗或香腸。</p></div>
-        <div class="cat"><span class="cat-label">乳製品與蛋</span><p>玻璃瓶裝有機鮮乳（草飼鮮乳尤佳，供小孩早晚飲用）、無糖優格、放牧雞蛋（Pasture-raised eggs）。</p></div>
-        <div class="cat"><span class="cat-label">豆製品</span><p>豆漿、板豆腐或嫩豆腐（火鍋用）。</p></div>
-        <div class="cat"><span class="cat-label">冷凍麵點</span><p>兒童愛吃的冷凍奶黃包、肉包或小饅頭。</p></div>
-        <div class="cat"><span class="cat-label">速食類（若選披薩）</span><p>冷藏或冷凍的即烤披薩。</p></div>
-        <div class="cat"><span class="cat-label">鮮冷蔬果</span><p>綜合生菜沙拉盒（免洗即食）、玉米筍、綜合菇類、草莓與藍莓（優格與鬆餅用）。</p></div>
+        <div class="cat"><p>火鍋肉片、咖喱飯肉類食材、優格、需冷藏的水果蔬菜、包子饅頭（如有需要）。</p></div>
+      </div>
+    </details>
+
+    <details class="menu-details" open>
+      <summary>冷藏 / 冷凍｜於 Save-On-Foods 購買</summary>
+      <div class="details-body">
+        <div class="cat"><p>早餐肉片、雞蛋、雞排、牛奶、冷凍 Pizza、醃好的雞翅、補充生鮮蔬菜。</p></div>
       </div>
     </details>
 
@@ -612,9 +633,8 @@ details.menu-details[open] summary::after{ content:"－"; }
       <div class="details-body">
         <div class="cat"><span class="cat-label">大口徑湯鍋</span><p>如果第一天吃火鍋，務必自備一個夠 10 人一起涮肉的大湯鍋。</p></div>
         <div class="cat"><span class="cat-label">不鏽鋼蒸架</span><p>放在鍋子裡用來蒸包子、饅頭的必備神器。</p></div>
-        <div class="cat"><span class="cat-label">BBQ 裝備（若選 BBQ）</span><p>烤肉夾、鋁箔紙、打火機。</p></div>
         <div class="cat"><span class="cat-label">兒童餐具</span><p>4 位小孩習慣使用的防摔碗盤、安全湯匙與叉子。</p></div>
-        <div class="cat"><span class="cat-label">食物保鮮盒（數個）</span><p>用來裝第二天中午的炒飯/義大利麵帶去湖邊，以及存放沒吃完的食材。</p></div>
+        <div class="cat"><span class="cat-label">食物保鮮盒（數個）</span><p>用來裝第二天中午的咖喱飯/炒飯帶去湖邊，以及存放沒吃完的食材。</p></div>
       </div>
     </details>
 
